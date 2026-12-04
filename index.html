@@ -388,9 +388,12 @@
       .form-fine{font-size:.82rem;color:var(--muted);text-align:center;margin-top:11px}
 
       /* ---------- footer ---------- */
-      footer{background:var(--ink);color:#c3d9e1;padding:46px 0 110px}
+      /* Padding bawah besar di mobile: ruang untuk bar sticky yang mengambang
+         di atas zona badge hosting, supaya elemen terakhir footer tidak
+         tertutup bar maupun badge. */
+      footer{background:var(--ink);color:#c3d9e1;padding:46px 0 calc(184px + env(safe-area-inset-bottom))}
       @media (prefers-color-scheme: dark){ footer{background:#04121b} }
-      @media (min-width:861px){ footer{padding-bottom:46px} }
+      @media (min-width:861px){ footer{padding-bottom:92px} }
       .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}
       @media (max-width:760px){ .foot-grid{grid-template-columns:1fr;gap:26px} }
       footer h4{margin:0 0 12px;color:#fff;font-size:.98rem}
@@ -405,6 +408,11 @@
       }
 
       /* ---------- mobile sticky bar ---------- */
+      /* Zona aman badge hosting: badge fixed milik hosting (mis. "Powered by
+         Netlify", ±180×48px) menempel di kanan bawah layar. Di mobile bar ini
+         TIDAK menempel ke tepi bawah — bar digeser mengambang di atas zona
+         badge (±72px dari bawah) dengan jarak dari tepi kiri/kanan, jadi
+         kedua tombol selalu tampil utuh dan bisa diklik penuh. */
       .sticky-bar{
         position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;
         padding:10px 14px calc(10px + env(safe-area-inset-bottom));
@@ -412,7 +420,17 @@
         border-top:1px solid var(--line);
       }
       .sticky-bar .btn{flex:1}
-      @media (max-width:860px){ .sticky-bar{display:flex} }
+      @media (max-width:860px){
+        .sticky-bar{
+          display:flex;
+          left:12px;right:12px;
+          bottom:calc(72px + env(safe-area-inset-bottom));
+          padding:10px;
+          border:1px solid var(--line);
+          border-radius:16px;
+          box-shadow:var(--shadow);
+        }
+      }
 
       /* Konten selalu tampil penuh sejak halaman dimuat — tanpa animasi masuk. */
     </style>
