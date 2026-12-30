@@ -71,10 +71,24 @@ function adSlot(label) {
   return `<div class="ad" data-ad-slot="${esc(label)}" aria-label="Ruang iklan">Ruang iklan</div>`;
 }
 
+
+const LOGO_MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b2f4a"/><path d="M22 16v32M42 16 26 32l17 16" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function logoLockup(extraClass = '') {
+  return `<a class="logo ${extraClass}" href="/" aria-label="KerjaPriangan, beranda"><span class="logo-mark">${LOGO_MARK}</span><span class="logo-word">Kerja<span class="logo-chip">Priangan</span></span></a>`;
+}
+const ICON = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+};
+
 function layout({ title, desc, canonicalPath, active, body, jsonLd }) {
   const canonical = SITE_URL + canonicalPath;
   const nav = [['/', 'Beranda', 'beranda'], ['/kategori/garut', 'Garut', 'garut'], ['/kategori/bandung', 'Bandung', 'bandung'],
-    ['/kategori/wfh', 'WFH', 'wfh'], ['/kategori/karier', 'Karier', 'karier'], ['/anti-penipuan', 'Anti Penipuan', 'anti-penipuan']];
+    ['/kategori/wfh', 'WFH', 'wfh'], ['/kategori/karier', 'Karier', 'karier']];
   return `<!doctype html>
 <html lang="id">
 <head>
@@ -91,24 +105,23 @@ ${PREVIEW_NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b2f4a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='bold' fill='%2335b58a' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#isi">Lewati ke isi</a>
-<div class="topbar"><div class="wrap"><span>${esc(todayWib())}</span><span class="right">Garut &nbsp;•&nbsp; Bandung &nbsp;•&nbsp; Kerja dari Rumah &nbsp;&nbsp;|&nbsp;&nbsp; <a href="/tentang">Tentang</a> &nbsp; <a href="/kontak">Kontak</a></span></div></div>
 <header class="site"><div class="wrap header-in">
-  <div><div class="logo"><a href="/">Kerja<span>Priangan</span></a></div><div class="tagline">Lowongan Garut, Bandung &amp; kerja dari rumah, terkurasi dari sumber resmi</div></div>
-  <div class="header-note"><b>Melamar selalu gratis.</b><br>KerjaPriangan tidak pernah meminta uang, deposit, atau biaya administrasi.</div>
-</div></header>
-<nav class="main" aria-label="Menu utama"><div class="wrap">
+  ${logoLockup()}
+  <nav class="main" aria-label="Menu utama">
 ${nav.map(([href, label, key]) => `<a href="${href}"${active === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}
-</div></nav>
+  </nav>
+  <div class="header-actions"><a class="btn outline" href="/anti-penipuan">Anti Penipuan</a><a class="btn" href="/cari">Cari Lowongan</a></div>
+</div></header>
 ${body}
 <footer><div class="wrap">
 <div class="footer-grid">
-<div><div class="footer-logo">Kerja<span>Priangan</span></div>
+<div>${logoLockup('logo-footer')}
 <p>Portal info lowongan dan panduan karier untuk wilayah Priangan (Garut, Bandung, dan sekitarnya) serta peluang kerja dari rumah. Lowongan dikurasi dari sumber resmi dan diarahkan ke laman lamaran aslinya.</p></div>
 <div><h3>Menu</h3><a href="/">Beranda</a><a href="/kategori/garut">Lowongan Garut</a><a href="/kategori/bandung">Lowongan Bandung</a><a href="/kategori/wfh">Lowongan WFH</a><a href="/kategori/karier">Panduan karier</a></div>
 <div><h3>Bantuan</h3><a href="/tentang">Tentang kami</a><a href="/kontak">Kontak dan redaksi</a><a href="/anti-penipuan">Laporkan penipuan</a><a href="/cari">Cari lowongan dan artikel</a></div>
@@ -120,19 +133,27 @@ ${body}
 }
 
 function jobCard(job) {
-  return `<article class="job"><div>
-<span class="badge">${esc(job.category)}</span> <span class="badge blue">${esc(job.education || 'SMA/SMK')}</span>${job.example ? ' <span class="badge example-tag">Contoh</span>' : ''}
+  return `<article class="job">
+<div class="job-top"><span class="source-pill">${esc(job.source)}</span>${job.example ? '<span class="badge example-tag">Contoh</span>' : ''}</div>
 <h3><a href="/lowongan/${esc(job.slug)}">${esc(job.title)}</a></h3>
 <div class="company">${esc(job.company)}</div>
-<div class="meta"><span>${esc(job.location)}</span><span>${esc(job.type || 'Full-time')}</span><span>${esc(job.experience || '')}</span><span>Sumber: ${esc(job.source)}</span></div></div>
-<div class="deadline">Batas lamaran<b>${fmtDate(job.deadline)}</b></div></article>`;
+<div class="meta">
+<span>${ICON.pin}${esc(job.location)}</span>
+<span>${ICON.briefcase}${esc(job.type || 'Full-time')} &middot; ${esc(job.education || 'SMA/SMK')}</span>
+<span>${ICON.calendar}Batas lamaran ${fmtDate(job.deadline)}</span>
+</div>
+<div class="job-foot"><span class="badge">${esc(job.category)}</span><a class="job-link" href="/lowongan/${esc(job.slug)}">Lihat detail</a></div>
+</article>`;
 }
 
 function articleCard(a) {
-  return `<article class="card"><div class="card-body">
-<span class="result-label">${esc(a.category)}</span>
+  return `<article class="card">
+<div class="job-top"><span class="source-pill">${esc(a.category)}</span></div>
 <h3><a href="/artikel/${esc(a.slug)}">${esc(a.title)}</a></h3>
-<p>${esc(a.excerpt)}</p><div class="date">${fmtDate(a.date)} • ${esc(a.readMinutes || 5)} menit baca</div></div></article>`;
+<p>${esc(a.excerpt)}</p>
+<div class="meta"><span>${ICON.calendar}${fmtDate(a.date)}</span><span>${ICON.clock}${esc(a.readMinutes || 5)} menit baca</span></div>
+<div class="job-foot"><span></span><a class="job-link" href="/artikel/${esc(a.slug)}">Baca panduan</a></div>
+</article>`;
 }
 
 function sidebar(articles, jobs) {
@@ -155,30 +176,66 @@ ${adSlot('sidebar')}
 function searchForm(q = '', wilayah = '') {
   const opts = [['', 'Semua wilayah'], ['Garut', 'Garut'], ['Bandung', 'Bandung'], ['WFH', 'WFH / Remote']];
   return `<form class="search" action="/cari" method="get" role="search">
-<input type="search" name="q" value="${esc(q)}" placeholder="Cari posisi, misalnya: admin, kasir, operator" aria-label="Kata kunci">
+<span class="search-icon">${ICON.search}</span><input type="search" name="q" value="${esc(q)}" placeholder="Cari posisi, misalnya: admin, kasir, operator" aria-label="Kata kunci">
 <select name="wilayah" aria-label="Wilayah">${opts.map(([v, l]) => `<option value="${v}"${wilayah === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
 <button class="btn" type="submit">Cari</button></form>`;
+}
+
+
+function filterChips(activeKey) {
+  const chips = [['semua', 'Semua', '/'], ['garut', 'Garut', '/kategori/garut'], ['bandung', 'Bandung', '/kategori/bandung'],
+    ['wfh', 'WFH / Remote', '/kategori/wfh'], ['karier', 'Panduan Karier', '/kategori/karier']];
+  return `<div class="chips" role="navigation" aria-label="Filter wilayah">${chips.map(([key, label, href]) =>
+    `<a class="chip${activeKey === key ? ' active' : ''}" href="${href}"${activeKey === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</div>`;
 }
 
 function homePage() {
   const articles = loadArticles().slice().sort((a, b) => b.date.localeCompare(a.date));
   const jobs = loadJobs().slice().sort((a, b) => a.deadline.localeCompare(b.deadline));
+  const featured = jobs[0];
+  const featuredCard = featured ? `<article class="featured-card">
+<div class="job-top"><span class="source-pill">${esc(featured.source)}</span>${featured.example ? '<span class="badge example-tag">Contoh</span>' : ''}</div>
+<h2><a href="/lowongan/${esc(featured.slug)}">${esc(featured.title)}</a></h2>
+<div class="featured-meta">
+<span>${ICON.pin}${esc(featured.location)}</span>
+<span>${ICON.briefcase}${esc(featured.company)} &middot; ${esc(featured.type || 'Full-time')}</span>
+<span>${ICON.calendar}Batas lamaran ${fmtDate(featured.deadline)}</span>
+</div>
+<p>${esc(featured.description)}</p>
+<a class="btn" href="/lowongan/${esc(featured.slug)}">Lihat Detail</a>
+</article>` : '';
   const body = `
 <section class="hero"><div class="wrap hero-in">
+<div class="hero-copy">
+<span class="hero-badge">Garut &middot; Bandung &middot; Kerja dari Rumah</span>
 <h1>Lowongan kerja di Garut, Bandung, dan dari rumah</h1>
-<p class="lead">Info lowongan untuk lulusan SMA/SMK di wilayah Priangan, ditambah panduan karier dan peluang kerja dari rumah. Tautan lamaran diarahkan ke sumber resminya.</p>
+<p class="lead">Info lowongan untuk lulusan SMA/SMK di wilayah Priangan, ditambah panduan karier dan peluang kerja dari rumah. Tautan lamaran diarahkan ke sumber resminya, melamar selalu gratis.</p>
 ${searchForm()}
 <div class="quick">Sering dicari:
 <a href="/cari?q=admin+WFH">Admin WFH</a><a href="/cari?q=SMK">Lulusan SMK</a><a href="/cari?q=kasir&wilayah=Garut">Kasir Garut</a><a href="/cari?q=operator+produksi">Operator produksi</a><a href="/cari?q=tanpa+pengalaman">Tanpa pengalaman</a></div>
+</div>
+${featuredCard}
 </div></section>
-<main class="wrap layout" id="isi"><div>
-<div class="section-head"><h2>Lowongan terbaru</h2><a href="/kategori/garut">Lihat per wilayah</a></div>
+<main class="wrap home-main" id="isi">
+<div class="section-head"><h2>Lowongan Terbaru</h2><a href="/cari">Cari semua lowongan</a></div>
+${filterChips('semua')}
 <div class="jobs">${jobs.slice(0, 6).map(jobCard).join('') || '<div class="empty">Belum ada lowongan tayang.</div>'}</div>
 ${adSlot('beranda-tengah')}
-<div class="section-head"><h2>Panduan karier</h2><a href="/kategori/karier">Artikel lainnya</a></div>
+<div class="section-head"><h2>Panduan Karier</h2><a href="/kategori/karier">Artikel lainnya</a></div>
 <div class="articles">${articles.slice(0, 6).map(articleCard).join('')}</div>
+<div class="home-panels">
+<div class="box"><h2>Paling dibaca</h2><ol class="popular">
+${articles.slice(0, 5).map((a) => `<li><div><a href="/artikel/${esc(a.slug)}">${esc(a.title)}</a><span>${esc(a.category)} &middot; ${fmtDate(a.date)}</span></div></li>`).join('')}
+</ol></div>
+<div class="box region"><h2>Lowongan per wilayah</h2>
+<a href="/kategori/garut">Garut <span>${jobs.filter((j) => j.category === 'Garut').length} lowongan</span></a>
+<a href="/kategori/bandung">Bandung <span>${jobs.filter((j) => j.category === 'Bandung').length} lowongan</span></a>
+<a href="/kategori/wfh">WFH / Remote <span>${jobs.filter((j) => j.category === 'WFH').length} lowongan</span></a>
+<a href="/kategori/karier">Panduan karier <span>${articles.length} artikel</span></a></div>
+<div class="box notice"><h2>${ICON.shield} Waspada penipuan</h2>
+<p>Melamar selalu gratis. Jika ada pihak meminta transfer untuk "biaya administrasi", "deposit seragam", atau "pelatihan wajib", jangan dibayar. <a href="/anti-penipuan">Baca panduannya</a>.</p></div>
 </div>
-${sidebar(articles, jobs)}
+${adSlot('beranda-bawah')}
 </main>`;
   return layout({
     title: 'KerjaPriangan. Lowongan Garut, Bandung dan WFH',
@@ -209,7 +266,7 @@ ${adSlot('kategori-karier')}`;
   }
   const body = `<div class="wrap page-head">
 <div class="breadcrumb"><a href="/">Beranda</a> &nbsp;/&nbsp; ${esc(cat.name)}</div>
-<h1>${esc(cat.title)}</h1><p class="lead">${esc(cat.desc)}</p>${searchForm('', cat.kind === 'job' ? cat.match : '')}
+<h1>${esc(cat.title)}</h1><p class="lead">${esc(cat.desc)}</p>${searchForm('', cat.kind === 'job' ? cat.match : '')}${filterChips(key)}
 </div>
 <main class="wrap layout" id="isi"><div>${main}</div>${sidebar(articles, jobs)}</main>`;
   return layout({ title: `${cat.title}. KerjaPriangan`, desc: cat.desc, canonicalPath: '/kategori/' + key, active: key, body });
@@ -440,10 +497,10 @@ const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function adminPage() {
   return `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin KerjaPriangan</title><meta name="robots" content="noindex,nofollow">
+<title>Admin KerjaPriangan</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css"></head>
 <body>
-<div class="topbar"><div class="wrap"><span>Admin KerjaPriangan</span><span class="right"><a href="/">Lihat portal</a></span></div></div>
+<header class="site"><div class="wrap header-in">${logoLockup()}<div class="header-actions"><a class="btn outline" href="/">Lihat portal</a></div></div></header>
 <main class="admin-wrap">
 <div class="admin-card" id="loginCard">
 <h1>Masuk admin</h1>
@@ -763,6 +820,10 @@ const requestHandler = async (req, res) => {
   try {
     if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return sendHtml(405, notFoundPage());
+    if (['/logo.svg', '/logo-putih.svg', '/favicon.svg'].includes(url.pathname)) {
+      res.writeHead(200, { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400' });
+      return res.end(fs.readFileSync(path.join(ROOT, 'public', url.pathname.slice(1))));
+    }
     if (url.pathname === '/style.css') {
       res.writeHead(200, { 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
       return res.end(fs.readFileSync(path.join(ROOT, 'public', 'style.css')));

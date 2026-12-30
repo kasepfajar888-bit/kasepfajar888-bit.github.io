@@ -32,7 +32,7 @@ function rewrite(html, file) {
   const prefix = depth ? '../'.repeat(depth) : '';
   // href/action absolut internal -> relatif .html
   html = html.replace(/(href|action)="\/([^"]*)"/g, (m, attr, rest) => {
-    if (rest === 'style.css') return `${attr}="${prefix}style.css"`;
+    if (['style.css','logo.svg','logo-putih.svg','favicon.svg'].includes(rest)) return `${attr}="${prefix}${rest}"`;
     const [p, q] = rest.split('?');
     const target = p === '' ? 'index.html' : `${p}.html`;
     return `${attr}="${prefix}${target}${q ? '?' + q : ''}"`;
@@ -59,9 +59,9 @@ const SEARCH_JS = `<script>
     var main=document.querySelector('main.layout > div');
     var html='<p class="search-summary">'+(fj.length+fa.length)+' hasil untuk "'+esc(params.get('q')||'semua')+'"'+(wilayah?' di '+esc(wilayah):'')+'.</p>';
     if(fj.length){html+='<div class="section-head"><h2>Lowongan</h2><span>'+fj.length+' hasil</span></div><div class="jobs">'+fj.map(function(j){
-      return '<article class="job"><div><span class="badge">'+esc(j.category)+'</span> <span class="badge blue">'+esc(j.education||'SMA/SMK')+'</span>'+(j.example?' <span class="badge example-tag">Contoh</span>':'')+'<h3><a href="lowongan/'+j.slug+'.html">'+esc(j.title)+'</a></h3><div class="company">'+esc(j.company)+'</div><div class="meta"><span>'+esc(j.location)+'</span><span>'+esc(j.type||'Full-time')+'</span><span>Sumber: '+esc(j.source)+'</span></div></div><div class="deadline">Batas lamaran<b>'+esc(j.deadline)+'</b></div></article>'}).join('')+'</div>'}
+      return '<article class="job"><div class="job-top"><span class="source-pill">'+esc(j.source)+'</span>'+(j.example?'<span class="badge example-tag">Contoh</span>':'')+'</div><h3><a href="lowongan/'+j.slug+'.html">'+esc(j.title)+'</a></h3><div class="company">'+esc(j.company)+'</div><div class="meta"><span>'+esc(j.location)+'</span><span>'+esc(j.type||'Full-time')+' &middot; '+esc(j.education||'SMA/SMK')+'</span><span>Batas lamaran '+esc(j.deadline)+'</span></div><div class="job-foot"><span class="badge">'+esc(j.category)+'</span><a class="job-link" href="lowongan/'+j.slug+'.html">Lihat detail</a></div></article>'}).join('')+'</div>'}
     if(fa.length){html+='<div class="section-head" style="margin-top:30px"><h2>Artikel</h2><span>'+fa.length+' hasil</span></div><div class="articles">'+fa.map(function(a){
-      return '<article class="card"><div class="card-body"><span class="result-label">'+esc(a.category)+'</span><h3><a href="artikel/'+a.slug+'.html">'+esc(a.title)+'</a></h3><p>'+esc(a.excerpt)+'</p><div class="date">'+esc(a.date)+'</div></div></article>'}).join('')+'</div>'}
+      return '<article class="card"><div class="job-top"><span class="source-pill">'+esc(a.category)+'</span></div><h3><a href="artikel/'+a.slug+'.html">'+esc(a.title)+'</a></h3><p>'+esc(a.excerpt)+'</p><div class="meta"><span>'+esc(a.date)+'</span></div><div class="job-foot"><span></span><a class="job-link" href="artikel/'+a.slug+'.html">Baca panduan</a></div></article>'}).join('')+'</div>'}
     if(!fj.length&&!fa.length) html+='<div class="empty">Tidak ada hasil. Coba kata yang lebih umum, misalnya "admin" atau "SMK".</div>';
     main.innerHTML=html;
   });
@@ -121,7 +121,7 @@ const ADMIN_JS = `<script>
     fs.writeFileSync(dest, html);
     console.log(file, html.length);
   }
-  fs.copyFileSync(path.join(__dirname, 'public', 'style.css'), path.join(OUT, 'style.css'));
+  for (const f of ['style.css','logo.svg','logo-putih.svg','favicon.svg']) fs.copyFileSync(path.join(__dirname, 'public', f), path.join(OUT, f));
   fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify({ articles, jobs }));
   console.log('export selesai:', routes.length, 'halaman');
 })();
