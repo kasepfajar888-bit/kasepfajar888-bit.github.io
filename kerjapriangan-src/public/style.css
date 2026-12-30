@@ -1,16 +1,16 @@
-/* KerjaPriangan - identitas biru tua #0b2f4a (Kerja) + putih (Priangan).
-   Pola UI mengikuti portal karier modern: header putih, hero biru muda,
-   kartu rounded, chip filter, grid 3 kolom. Formal, tanpa gradasi mencolok. */
+/* KerjaPriangan - Opsi 5 Navy Gelap Modern: navy gelap #07182e/#0b2f4a + putih.
+   Kuning DIBUANG dari badge hero + judul hero (perintah user 2026-12-30);
+   badge/judul hero putih-biru muda. Font tetap opsi 5: Outfit (judul) + Inter (isi). */
 :root{
-  --navy:#0b2f4a; --navy-2:#123f61; --steel:#2f5d84; --ink:#1c2b36;
-  --muted:#5b6b76; --faint:#7a8a94; --line:#dbe5ee; --line-2:#e6edf3;
+  --navy:#0b2f4a; --navy-deep:#07182e; --navy-2:#123f61; --steel:#2f5d84; --ink:#0b1f33;
+  --muted:#5b6b7f; --faint:#7a8a94; --line:#e2e8f0; --line-2:#e6edf3;
   --bg:#f7fafc; --sky:#e3eef7; --sky-2:#eef4fa; --white:#fff;
   --amber-bg:#fdf0d7; --amber:#8a5a00; --red:#9a3b26;
   --shadow:0 1px 2px rgba(11,47,74,.05),0 8px 24px rgba(11,47,74,.07);
   --radius:14px;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"DM Sans","Segoe UI",Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
 a{color:var(--steel);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
@@ -20,7 +20,7 @@ header.site{background:var(--white);border-bottom:1px solid var(--line);position
 .header-in{display:flex;align-items:center;gap:32px;padding-top:14px;padding-bottom:14px;position:relative}
 .logo{display:inline-flex;align-items:center;flex:none}
 .logo:hover{text-decoration:none}
-.logo-word{font-size:27px;font-weight:800;letter-spacing:-.7px;color:var(--navy);line-height:1;white-space:nowrap}
+.logo-word{font-family:Outfit,Inter,sans-serif;font-size:27px;font-weight:800;letter-spacing:-.7px;color:var(--navy);line-height:1;white-space:nowrap}
 .logo-priangan{color:var(--navy)}
 .logo-footer .logo-word,.logo-footer .logo-priangan{color:var(--white)}
 /* menu hamburger garis 3: artikel dan halaman lain masuk lewat sini */
@@ -47,21 +47,26 @@ header.site{background:var(--white);border-bottom:1px solid var(--line);position
 .btn.secondary{background:var(--white);color:var(--navy)!important}
 .btn.secondary:hover{background:var(--sky-2)}
 
-/* hero biru muda + kartu unggulan */
-.hero{background:linear-gradient(180deg,#d7e7f3 0%,#e8f1f8 55%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+/* hero navy gelap pekat opsi 5 + kartu unggulan putih */
+.hero{background:var(--navy-deep);border-bottom:1px solid var(--navy-deep)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:52px;padding-bottom:52px}
-.hero-badge{display:inline-block;border:1.5px solid var(--steel);color:var(--navy);background:rgba(255,255,255,.55);font-weight:700;font-size:14px;border-radius:9px;padding:5px 13px}
-h1{font-size:42px;line-height:1.14;letter-spacing:-.8px;color:var(--navy);margin:16px 0 14px}
+.hero-badge{display:inline-block;border:1.5px solid rgba(255,255,255,.45);color:#dce9f5;background:rgba(255,255,255,.08);font-weight:700;font-size:14px;border-radius:9px;padding:5px 13px}
+h1{font-family:Outfit,Inter,sans-serif;font-size:42px;line-height:1.14;letter-spacing:-.8px;color:var(--navy);margin:16px 0 14px}
+.hero h1{color:var(--white)}
 .lead{font-size:17.5px;color:#3d5569;margin:0 0 24px;max-width:640px}
+.hero .lead{color:#a9bcd1}
 .search{display:flex;align-items:center;background:var(--white);border:1px solid #c3d4e2;border-radius:12px;padding:6px;gap:6px;box-shadow:var(--shadow);max-width:680px}
 .search-icon{display:inline-flex;color:var(--faint);padding-left:10px}.search-icon svg{width:20px;height:20px}
 .search input,.search select{border:0;outline:0;font-size:16px;padding:11px 8px;color:var(--ink);background:var(--white);min-width:0;font-family:inherit}
 .search input{flex:1}.search select{border-left:1px solid var(--line);color:#40525e}
 .quick{margin-top:16px;font-size:14px;color:var(--muted)}
+.hero .quick{color:#a9bcd1}
 .quick a{display:inline-block;background:var(--white);border:1px solid #c3d4e2;border-radius:999px;padding:5px 13px;margin:3px 2px;color:var(--navy);font-weight:600}
 .quick a:hover{background:var(--sky-2);text-decoration:none}
+.hero .quick a{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:var(--white)}
+.hero .quick a:hover{background:rgba(255,255,255,.18)}
 .featured-card{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(11,47,74,.14);padding:30px 32px}
-.featured-card h2{font-size:27px;line-height:1.25;letter-spacing:-.4px;margin:12px 0 14px}
+.featured-card h2{font-family:Outfit,Inter,sans-serif;font-size:27px;line-height:1.25;letter-spacing:-.4px;margin:12px 0 14px}
 .featured-card h2 a{color:var(--navy)}
 .featured-meta{display:grid;gap:8px;margin-bottom:14px}
 .featured-meta span{display:flex;align-items:center;gap:10px;color:var(--steel);font-weight:600;font-size:15px}
@@ -72,7 +77,7 @@ h1{font-size:42px;line-height:1.14;letter-spacing:-.8px;color:var(--navy);margin
 .home-main{padding-top:38px;padding-bottom:20px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 16px}
 .section-head:first-child{margin-top:0}
-.section-head h2{font-size:30px;color:var(--navy);margin:0;letter-spacing:-.5px}
+.section-head h2{font-family:Outfit,Inter,sans-serif;font-size:30px;color:var(--navy);margin:0;letter-spacing:-.5px}
 .section-head a{font-weight:700;font-size:15px}
 .section-head span{color:var(--muted);font-weight:600}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
@@ -88,7 +93,7 @@ h1{font-size:42px;line-height:1.14;letter-spacing:-.8px;color:var(--navy);margin
 .source-pill{background:var(--sky);color:var(--steel);font-size:13px;font-weight:600;border-radius:8px;padding:5px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:7px;background:var(--sky);color:var(--navy);text-transform:uppercase}
 .example-tag{background:var(--amber-bg);color:var(--amber)}
-.job h3,.card h3{margin:0 0 6px;font-size:19px;line-height:1.35;letter-spacing:-.2px}
+.job h3,.card h3{font-family:Outfit,Inter,sans-serif;margin:0 0 6px;font-size:19px;line-height:1.35;letter-spacing:-.2px}
 .job h3 a,.card h3 a{color:var(--navy)}
 .company{font-weight:600;color:#40525e;font-size:15px}
 .card p{margin:0 0 4px;color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -106,7 +111,7 @@ h1{font-size:42px;line-height:1.14;letter-spacing:-.8px;color:var(--navy);margin
 /* panel bawah beranda + sidebar */
 .home-panels{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:18px;margin-top:34px}
 .box{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.box h2,aside h2{font-size:20px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.box h2,aside h2{font-family:Outfit,Inter,sans-serif;font-size:20px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:9px}
 .box h2 svg{width:21px;height:21px}
 .popular{list-style:none;margin:0;padding:0;counter-reset:item}
 .popular li{counter-increment:item;display:grid;grid-template-columns:32px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2)}
@@ -138,8 +143,8 @@ aside .box{margin-bottom:18px}
 .cover small{font-weight:800;color:var(--steel);text-transform:uppercase;letter-spacing:.06em}
 .cover strong{display:block;font-size:19px;line-height:1.5;margin-top:6px;color:var(--navy)}
 .article p,.simple-page p,.simple-page li{font-size:17px;line-height:1.78;color:#2b3d48}
-.article h2,.simple-page h2{font-size:26px;color:var(--navy);margin:32px 0 10px;letter-spacing:-.3px}
-.article h3{font-size:20px;color:var(--navy);margin:24px 0 8px}
+.article h2,.simple-page h2{font-family:Outfit,Inter,sans-serif;font-size:26px;color:var(--navy);margin:32px 0 10px;letter-spacing:-.3px}
+.article h3{font-family:Outfit,Inter,sans-serif;font-size:20px;color:var(--navy);margin:24px 0 8px}
 .article ul{font-size:17px;line-height:1.7;color:#2b3d48}
 .tips{background:var(--sky-2);border-left:4px solid var(--navy);padding:16px 20px;margin:24px 0}.tips p{margin:0}
 table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
@@ -157,7 +162,7 @@ tr:nth-child(even) td{background:var(--bg)}
 .search-summary{color:#40525e;margin:0 0 18px;font-weight:600}
 
 /* footer biru tua */
-footer{background:var(--navy);color:#c9d8e2;margin-top:14px}
+footer{background:var(--navy-deep);color:#c9d8e2;margin-top:14px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px;padding-top:44px;padding-bottom:30px}
 footer h3{color:var(--white);margin:0 0 13px;font-size:16.5px}
 footer a{color:#c9d8e2;display:block;padding:4px 0;font-size:14.5px}

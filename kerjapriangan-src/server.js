@@ -32,7 +32,7 @@ const ADMIN_PIN = process.env.ADMIN_PIN || '123456';
 const PREVIEW_NOINDEX = process.env.PREVIEW_NOINDEX === '1' || (Boolean(process.env.VERCEL) && process.env.PREVIEW_NOINDEX !== '0');
 // Naikkan versi ini tiap style.css berubah: HP pengunjung tidak boleh memakai CSS lama dari cache
 // (pernah kejadian: HTML baru + CSS lama = menu hamburger rusak tanpa styling).
-const ASSET_V = '20261230-3';
+const ASSET_V = '20261230-4';
 const SESSION_SECRET = crypto.createHash('sha256').update('kerjapriangan:' + ADMIN_PIN).digest('hex');
 
 function readJson(name, fallback) {
@@ -116,6 +116,7 @@ ${PREVIEW_NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=${ASSET_V}">
 <style>
 /* CSS kritis header/menu: menu tidak boleh rusak walau style.css gagal termuat / kena cache lama. */
@@ -123,7 +124,7 @@ ${PREVIEW_NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : ''}
 header.site{background:#fff;border-bottom:1px solid #dbe5ee;position:sticky;top:0;z-index:50}
 .header-in{display:flex;align-items:center;gap:32px;padding-top:14px;padding-bottom:14px;position:relative}
 .logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
-.logo-word{font-size:27px;font-weight:800;letter-spacing:-.7px;color:#0b2f4a;line-height:1;white-space:nowrap}
+.logo-word{font-family:Outfit,Inter,sans-serif;font-size:27px;font-weight:800;letter-spacing:-.7px;color:#0b2f4a;line-height:1;white-space:nowrap}
 .logo-priangan{color:#0b2f4a}
 .menu-btn{margin-left:auto;flex:none;width:48px;height:48px;border:1px solid #0b2f4a;border-radius:11px;background:#0b2f4a;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
 .menu-btn span{display:block;width:24px;height:3px;border-radius:2px;background:#fff}
@@ -549,6 +550,7 @@ function adminPage() {
   return `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin KerjaPriangan</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=${ASSET_V}"></head>
 <body>
 <header class="site"><div class="wrap header-in">${logoLockup()}<div class="header-actions"><a class="btn outline" href="/">Lihat portal</a></div></div></header>
