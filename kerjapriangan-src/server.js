@@ -72,9 +72,8 @@ function adSlot(label) {
 }
 
 
-const LOGO_MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b2f4a"/><path d="M22 16v32M42 16 26 32l17 16" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function logoLockup(extraClass = '') {
-  return `<a class="logo ${extraClass}" href="/" aria-label="KerjaPriangan, beranda"><span class="logo-mark">${LOGO_MARK}</span><span class="logo-word">Kerja<span class="logo-chip">Priangan</span></span></a>`;
+  return `<a class="logo ${extraClass}" href="/" aria-label="KerjaPriangan, beranda"><span class="logo-word">Kerja<span class="logo-priangan">Priangan</span></span></a>`;
 }
 const ICON = {
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -87,8 +86,16 @@ const ICON = {
 
 function layout({ title, desc, canonicalPath, active, body, jsonLd }) {
   const canonical = SITE_URL + canonicalPath;
-  const nav = [['/', 'Beranda', 'beranda'], ['/kategori/garut', 'Garut', 'garut'], ['/kategori/bandung', 'Bandung', 'bandung'],
-    ['/kategori/wfh', 'WFH', 'wfh'], ['/kategori/karier', 'Karier', 'karier']];
+  const menuGroups = [
+    ['Lowongan', [['/', 'Beranda', 'beranda'], ['/kategori/garut', 'Lowongan Garut', 'garut'],
+      ['/kategori/bandung', 'Lowongan Bandung', 'bandung'], ['/kategori/wfh', 'Lowongan WFH', 'wfh'],
+      ['/cari', 'Cari Lowongan', 'cari']]],
+    ['Artikel dan panduan', [['/kategori/karier', 'Panduan Karier', 'karier'], ['/anti-penipuan', 'Anti Penipuan', 'anti-penipuan']]],
+    ['Lainnya', [['/tentang', 'Tentang kami', 'tentang'], ['/kontak', 'Kontak dan redaksi', 'kontak'],
+      ['/privasi', 'Kebijakan privasi', 'privasi'], ['/disclaimer', 'Disclaimer', 'disclaimer']]],
+  ];
+  const menu = menuGroups.map(([group, links]) => `<div class="menu-group"><h2>${group}</h2>${links.map(([href, label, key]) =>
+    `<a href="${href}"${active === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}</div>`).join('');
   return `<!doctype html>
 <html lang="id">
 <head>
@@ -113,22 +120,40 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 <a class="skip" href="#isi">Lewati ke isi</a>
 <header class="site"><div class="wrap header-in">
   ${logoLockup()}
-  <nav class="main" aria-label="Menu utama">
-${nav.map(([href, label, key]) => `<a href="${href}"${active === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}
-  </nav>
-  <div class="header-actions"><a class="btn outline" href="/anti-penipuan">Anti Penipuan</a><a class="btn" href="/cari">Cari Lowongan</a></div>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="menuPanel">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu-panel" id="menuPanel" aria-label="Menu utama" hidden>${menu}</nav>
 </div></header>
 ${body}
 <footer><div class="wrap">
 <div class="footer-grid">
 <div>${logoLockup('logo-footer')}
 <p>Portal info lowongan dan panduan karier untuk wilayah Priangan (Garut, Bandung, dan sekitarnya) serta peluang kerja dari rumah. Lowongan dikurasi dari sumber resmi dan diarahkan ke laman lamaran aslinya.</p></div>
-<div><h3>Menu</h3><a href="/">Beranda</a><a href="/kategori/garut">Lowongan Garut</a><a href="/kategori/bandung">Lowongan Bandung</a><a href="/kategori/wfh">Lowongan WFH</a><a href="/kategori/karier">Panduan karier</a></div>
-<div><h3>Bantuan</h3><a href="/tentang">Tentang kami</a><a href="/kontak">Kontak dan redaksi</a><a href="/anti-penipuan">Laporkan penipuan</a><a href="/cari">Cari lowongan dan artikel</a></div>
+<div><h3>Menu</h3><a href="/">Beranda</a><a href="/kategori/garut">Lowongan Garut</a><a href="/kategori/bandung">Lowongan Bandung</a><a href="/kategori/wfh">Lowongan WFH</a><a href="/cari">Cari lowongan</a></div>
+<div><h3>Bantuan</h3><a href="/tentang">Tentang kami</a><a href="/kontak">Kontak dan redaksi</a><a href="/anti-penipuan">Laporkan penipuan</a></div>
 <div><h3>Kebijakan</h3><a href="/privasi">Kebijakan privasi</a><a href="/disclaimer">Disclaimer</a><a href="/anti-penipuan">Anti penipuan</a></div>
 </div>
 <div class="copy"><span>© ${new Date().getFullYear()} KerjaPriangan. Lowongan bertanda contoh adalah data latihan, bukan lowongan aktif.</span><span>Melamar kerja selalu gratis.</span></div>
 </div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'), panel=document.getElementById('menuPanel');
+  if(!btn||!panel) return;
+  function setMenu(open){
+    panel.hidden=!open;
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    btn.setAttribute('aria-label', open?'Tutup menu':'Buka menu');
+    btn.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); setMenu(panel.hidden); });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(){ if(!panel.hidden) setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && !panel.hidden){ setMenu(false); btn.focus(); }
+  });
+})();
+</script>
 </body></html>`;
 }
 
@@ -157,16 +182,15 @@ function articleCard(a) {
 }
 
 function sidebar(articles, jobs) {
-  const popular = articles.slice(0, 5);
+  const latest = jobs.slice().sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 5);
   return `<aside>
-<div class="box"><h2>Paling dibaca</h2><ol class="popular">
-${popular.map((a) => `<li><div><a href="/artikel/${esc(a.slug)}">${esc(a.title)}</a><span>${esc(a.category)} • ${fmtDate(a.date)}</span></div></li>`).join('')}
+<div class="box"><h2>Lowongan terbaru</h2><ol class="popular">
+${latest.map((j) => `<li><div><a href="/lowongan/${esc(j.slug)}">${esc(j.title)}</a><span>${esc(j.category)} • Batas ${fmtDate(j.deadline)}</span></div></li>`).join('')}
 </ol></div>
 <div class="box region"><h2>Lowongan per wilayah</h2>
 <a href="/kategori/garut">Garut <span>${jobs.filter((j) => j.category === 'Garut').length} lowongan</span></a>
 <a href="/kategori/bandung">Bandung <span>${jobs.filter((j) => j.category === 'Bandung').length} lowongan</span></a>
-<a href="/kategori/wfh">WFH / Remote <span>${jobs.filter((j) => j.category === 'WFH').length} lowongan</span></a>
-<a href="/kategori/karier">Panduan karier <span>${articles.length} artikel</span></a></div>
+<a href="/kategori/wfh">WFH / Remote <span>${jobs.filter((j) => j.category === 'WFH').length} lowongan</span></a></div>
 <div class="box notice"><h2>Waspada penipuan</h2>
 <p>Jika ada pihak meminta transfer untuk "biaya administrasi", "deposit seragam", atau "pelatihan wajib", jangan dibayar. <a href="/anti-penipuan">Baca panduannya</a>.</p></div>
 ${adSlot('sidebar')}
@@ -184,13 +208,12 @@ function searchForm(q = '', wilayah = '') {
 
 function filterChips(activeKey) {
   const chips = [['semua', 'Semua', '/'], ['garut', 'Garut', '/kategori/garut'], ['bandung', 'Bandung', '/kategori/bandung'],
-    ['wfh', 'WFH / Remote', '/kategori/wfh'], ['karier', 'Panduan Karier', '/kategori/karier']];
+    ['wfh', 'WFH / Remote', '/kategori/wfh']];
   return `<div class="chips" role="navigation" aria-label="Filter wilayah">${chips.map(([key, label, href]) =>
     `<a class="chip${activeKey === key ? ' active' : ''}" href="${href}"${activeKey === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</div>`;
 }
 
 function homePage() {
-  const articles = loadArticles().slice().sort((a, b) => b.date.localeCompare(a.date));
   const jobs = loadJobs().slice().sort((a, b) => a.deadline.localeCompare(b.deadline));
   const featured = jobs[0];
   const featuredCard = featured ? `<article class="featured-card">
@@ -209,7 +232,7 @@ function homePage() {
 <div class="hero-copy">
 <span class="hero-badge">Garut &middot; Bandung &middot; Kerja dari Rumah</span>
 <h1>Lowongan kerja di Garut, Bandung, dan dari rumah</h1>
-<p class="lead">Info lowongan untuk lulusan SMA/SMK di wilayah Priangan, ditambah panduan karier dan peluang kerja dari rumah. Tautan lamaran diarahkan ke sumber resminya, melamar selalu gratis.</p>
+<p class="lead">Info lowongan untuk lulusan SMA/SMK di wilayah Priangan dan peluang kerja dari rumah. Tautan lamaran diarahkan ke sumber resminya, melamar selalu gratis.</p>
 ${searchForm()}
 <div class="quick">Sering dicari:
 <a href="/cari?q=admin+WFH">Admin WFH</a><a href="/cari?q=SMK">Lulusan SMK</a><a href="/cari?q=kasir&wilayah=Garut">Kasir Garut</a><a href="/cari?q=operator+produksi">Operator produksi</a><a href="/cari?q=tanpa+pengalaman">Tanpa pengalaman</a></div>
@@ -221,20 +244,7 @@ ${featuredCard}
 ${filterChips('semua')}
 <div class="jobs">${jobs.slice(0, 6).map(jobCard).join('') || '<div class="empty">Belum ada lowongan tayang.</div>'}</div>
 ${adSlot('beranda-tengah')}
-<div class="section-head"><h2>Panduan Karier</h2><a href="/kategori/karier">Artikel lainnya</a></div>
-<div class="articles">${articles.slice(0, 6).map(articleCard).join('')}</div>
-<div class="home-panels">
-<div class="box"><h2>Paling dibaca</h2><ol class="popular">
-${articles.slice(0, 5).map((a) => `<li><div><a href="/artikel/${esc(a.slug)}">${esc(a.title)}</a><span>${esc(a.category)} &middot; ${fmtDate(a.date)}</span></div></li>`).join('')}
-</ol></div>
-<div class="box region"><h2>Lowongan per wilayah</h2>
-<a href="/kategori/garut">Garut <span>${jobs.filter((j) => j.category === 'Garut').length} lowongan</span></a>
-<a href="/kategori/bandung">Bandung <span>${jobs.filter((j) => j.category === 'Bandung').length} lowongan</span></a>
-<a href="/kategori/wfh">WFH / Remote <span>${jobs.filter((j) => j.category === 'WFH').length} lowongan</span></a>
-<a href="/kategori/karier">Panduan karier <span>${articles.length} artikel</span></a></div>
-<div class="box notice"><h2>${ICON.shield} Waspada penipuan</h2>
-<p>Melamar selalu gratis. Jika ada pihak meminta transfer untuk "biaya administrasi", "deposit seragam", atau "pelatihan wajib", jangan dibayar. <a href="/anti-penipuan">Baca panduannya</a>.</p></div>
-</div>
+${jobs.length > 6 ? `<div class="jobs">${jobs.slice(6).map(jobCard).join('')}</div>` : ''}
 ${adSlot('beranda-bawah')}
 </main>`;
   return layout({
@@ -253,12 +263,9 @@ function categoryPage(key) {
   let main;
   if (cat.kind === 'job') {
     const list = jobs.filter((j) => j.category === cat.match);
-    const related = articles.filter((a) => cat.match === 'WFH' ? a.category === 'WFH' : a.category !== 'WFH').slice(0, 4);
     main = `<div class="section-head"><h2>Lowongan ${esc(cat.name)}</h2><span>${list.length} lowongan</span></div>
-<div class="jobs">${list.map(jobCard).join('') || '<div class="empty">Belum ada lowongan di wilayah ini. Cek lagi besok, atau baca panduan karier di bawah.</div>'}</div>
-${adSlot('kategori-' + key)}
-<div class="section-head" style="margin-top:30px"><h2>Panduan terkait</h2><a href="/kategori/karier">Semua artikel</a></div>
-<div class="articles">${related.map(articleCard).join('')}</div>`;
+<div class="jobs">${list.map(jobCard).join('') || '<div class="empty">Belum ada lowongan di wilayah ini. Cek lagi besok.</div>'}</div>
+${adSlot('kategori-' + key)}`;
   } else {
     main = `<div class="section-head"><h2>Semua panduan karier</h2><span>${articles.length} artikel</span></div>
 <div class="articles">${articles.map(articleCard).join('')}</div>
@@ -266,7 +273,7 @@ ${adSlot('kategori-karier')}`;
   }
   const body = `<div class="wrap page-head">
 <div class="breadcrumb"><a href="/">Beranda</a> &nbsp;/&nbsp; ${esc(cat.name)}</div>
-<h1>${esc(cat.title)}</h1><p class="lead">${esc(cat.desc)}</p>${searchForm('', cat.kind === 'job' ? cat.match : '')}${filterChips(key)}
+<h1>${esc(cat.title)}</h1><p class="lead">${esc(cat.desc)}</p>${cat.kind === 'job' ? searchForm('', cat.match) + filterChips(key) : ''}
 </div>
 <main class="wrap layout" id="isi"><div>${main}</div>${sidebar(articles, jobs)}</main>`;
   return layout({ title: `${cat.title}. KerjaPriangan`, desc: cat.desc, canonicalPath: '/kategori/' + key, active: key, body });
@@ -344,7 +351,7 @@ ${articleBodyHtml(blocks.slice(0, half))}
 ${adSlot('artikel-tengah')}
 ${articleBodyHtml(blocks.slice(half))}
 <div class="warn"><p><b>Ingat:</b> melamar kerja selalu gratis. Perusahaan resmi tidak meminta biaya administrasi, deposit, atau uang pelatihan sebelum Anda diterima bekerja.</p></div>
-<div class="tags">${(a.tags || []).map((t) => `<a href="/cari?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>
+<div class="tags">${(a.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
 </article>
 <div class="section-head" style="margin-top:30px"><h2>Artikel terkait</h2></div>
 <div class="articles">${related.map(articleCard).join('')}</div>
@@ -366,29 +373,26 @@ function searchPage(q, wilayah) {
   const match = (text) => terms.every((t) => text.toLowerCase().includes(t));
   const foundJobs = jobs.filter((j) => (!wilayah || j.category === wilayah) &&
     match([j.title, j.company, j.location, j.category, j.education, j.experience, j.description, (j.requirements || []).join(' ')].join(' ')));
-  const foundArticles = wilayah ? [] : articles.filter((a) =>
-    match([a.title, a.excerpt, a.category, (a.tags || []).join(' ')].join(' ')));
-  const total = foundJobs.length + foundArticles.length;
+  const total = foundJobs.length;
   const body = `<div class="wrap page-head">
 <div class="breadcrumb"><a href="/">Beranda</a> &nbsp;/&nbsp; Pencarian</div>
-<h1>Cari lowongan dan artikel</h1>
+<h1>Cari lowongan</h1>
 ${searchForm(q, wilayah)}
 </div>
 <main class="wrap layout" id="isi"><div>
 <p class="search-summary">${q || wilayah ? `${total} hasil untuk "${esc(q || 'semua')}"${wilayah ? ' di ' + esc(wilayah) : ''}.` : 'Ketik kata kunci, misalnya admin, kasir, atau operator.'}</p>
 ${foundJobs.length ? `<div class="section-head"><h2>Lowongan</h2><span>${foundJobs.length} hasil</span></div><div class="jobs">${foundJobs.map(jobCard).join('')}</div>` : ''}
-${foundArticles.length ? `<div class="section-head" style="margin-top:30px"><h2>Artikel</h2><span>${foundArticles.length} hasil</span></div><div class="articles">${foundArticles.map(articleCard).join('')}</div>` : ''}
 ${total === 0 && (q || wilayah) ? '<div class="empty">Tidak ada hasil. Coba kata yang lebih umum, misalnya "admin" atau "SMK", atau kosongkan pilihan wilayah.</div>' : ''}
 ${adSlot('pencarian')}
 </div>
 ${sidebar(articles, jobs)}
 </main>`;
-  return layout({ title: `Hasil pencarian "${q}". KerjaPriangan`, desc: 'Cari lowongan Garut, Bandung, WFH, dan panduan karier di KerjaPriangan.', canonicalPath: '/cari', active: '', body });
+  return layout({ title: `Hasil pencarian "${q}". KerjaPriangan`, desc: 'Cari lowongan Garut, Bandung, dan WFH di KerjaPriangan.', canonicalPath: '/cari', active: 'cari', body });
 }
 
 const STATIC_PAGES = {
   tentang: {
-    title: 'Tentang KerjaPriangan', active: '',
+    title: 'Tentang KerjaPriangan', active: 'tentang',
     desc: 'KerjaPriangan adalah portal info lowongan dan panduan karier untuk Garut, Bandung, dan peluang kerja dari rumah.',
     html: `<h1>Tentang KerjaPriangan</h1>
 <p>KerjaPriangan adalah portal info lowongan dan panduan karier untuk wilayah Priangan, terutama Garut dan Bandung, ditambah peluang kerja dari rumah untuk pencari kerja di seluruh Indonesia. Fokus kami lulusan SMA dan SMK yang baru mulai bekerja atau sedang mencari pekerjaan yang lebih baik.</p>
@@ -406,7 +410,7 @@ const STATIC_PAGES = {
 <p>Pertanyaan, koreksi, dan laporan penipuan dapat dikirim lewat halaman <a href="/kontak">kontak</a>.</p>`,
   },
   kontak: {
-    title: 'Kontak dan redaksi', active: '',
+    title: 'Kontak dan redaksi', active: 'kontak',
     desc: 'Hubungi redaksi KerjaPriangan untuk koreksi, kirim info lowongan resmi, atau melaporkan penipuan lowongan.',
     html: `<h1>Kontak dan redaksi</h1>
 <p>Redaksi KerjaPriangan menerima tiga jenis pesan: koreksi isi artikel, info lowongan dari perusahaan, dan laporan penipuan.</p>
@@ -419,7 +423,7 @@ const STATIC_PAGES = {
 <div class="warn"><p><b>Waspada:</b> redaksi KerjaPriangan tidak pernah menghubungi pencari kerja untuk menawarkan posisi dengan imbalan uang. Jika ada yang melakukannya, itu penipuan.</p></div>`,
   },
   privasi: {
-    title: 'Kebijakan privasi', active: '',
+    title: 'Kebijakan privasi', active: 'privasi',
     desc: 'Kebijakan privasi KerjaPriangan: data apa yang dikumpulkan, cookie iklan, dan hak pengunjung.',
     html: `<h1>Kebijakan privasi</h1>
 <p>Halaman ini menjelaskan data yang diproses KerjaPriangan saat Anda mengunjungi portal ini.</p>
@@ -433,7 +437,7 @@ const STATIC_PAGES = {
 <p>Anda dapat meminta penjelasan atau penghapusan data teknis yang berkaitan dengan kunjungan Anda lewat halaman <a href="/kontak">kontak</a>. Kebijakan ini dapat diperbarui. Perubahan penting akan diumumkan di halaman ini.</p>`,
   },
   disclaimer: {
-    title: 'Disclaimer', active: '',
+    title: 'Disclaimer', active: 'disclaimer',
     desc: 'Disclaimer KerjaPriangan: batas tanggung jawab atas info lowongan dan artikel panduan.',
     html: `<h1>Disclaimer</h1>
 <p>KerjaPriangan adalah portal informasi. Kami bukan perusahaan perekrut, bukan agen penyalur tenaga kerja, dan tidak berafiliasi dengan perusahaan atau instansi yang lowongannya kami rangkum, kecuali dinyatakan lain.</p>

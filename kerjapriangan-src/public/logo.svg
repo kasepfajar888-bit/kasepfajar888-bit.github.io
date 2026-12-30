@@ -1,7 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" role="img" aria-label="KerjaPriangan">
-<rect width="64" height="64" rx="14" fill="#0b2f4a"/>
-<path d="M22 16v32M42 16 26 32l17 16" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="76" y="43" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="-1" fill="#0b2f4a">Kerja</text>
-<rect x="178" y="12" width="152" height="40" rx="9" fill="#0b2f4a"/>
-<text x="190" y="41" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" letter-spacing="-.5" fill="#ffffff">Priangan</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 64" role="img" aria-label="KerjaPriangan">
+<text x="0" y="43" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="-1"><tspan fill="#0b2f4a">Kerja</tspan><tspan fill="#0b2f4a">Priangan</tspan></text>
 </svg>
