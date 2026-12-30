@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin KerjaPriangan</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="topbar"><div class="wrap"><span>Admin KerjaPriangan</span><span class="right"><a href="index.html">Lihat portal</a></span></div></div>
+<main class="admin-wrap">
+<div class="admin-card" id="loginCard">
+<h1>Masuk admin</h1>
+<p style="color:#5b6b76">Masukkan PIN untuk melihat panel. Preview statis: tambah/hapus konten aktif penuh di server/Vercel.</p>
+<div class="msg" id="loginMsg" role="alert"></div>
+<form id="loginForm">
+<div class="field"><label for="pin">PIN admin</label>
+<div class="pin-row">
+<input type="password" id="pin" name="pin" autocomplete="current-password" inputmode="numeric" required>
+<button type="button" class="eye-btn" id="eyeBtn" aria-label="Tampilkan PIN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div></div>
+<button class="btn" type="submit" style="width:100%">Masuk</button>
+</form>
+</div>
+
+<div id="panel" hidden>
+<div class="msg" id="panelMsg" role="alert"></div>
+<div class="admin-card">
+<h2>Tambah konten</h2>
+<div class="tabs">
+<button type="button" class="tab-btn active" data-tab="artikel">Artikel</button>
+<button type="button" class="tab-btn" data-tab="lowongan">Lowongan</button>
+<button type="button" class="tab-btn" data-tab="daftar">Daftar konten</button>
+</div>
+
+<form id="articleForm">
+<div class="field"><label for="aTitle">Judul artikel</label><input id="aTitle" required maxlength="140"></div>
+<div class="grid2">
+<div class="field"><label for="aCategory">Kategori</label>
+<select id="aCategory"><option>Karier</option><option>WFH</option><option>Panduan CV</option><option>Anti Penipuan</option></select></div>
+<div class="field"><label for="aTags">Tag, pisahkan koma</label><input id="aTags" placeholder="CV, lulusan SMK, Garut"></div>
+</div>
+<div class="field"><label for="aExcerpt">Ringkasan pendek untuk kartu dan hasil pencarian</label><textarea id="aExcerpt" required maxlength="300" style="min-height:70px"></textarea></div>
+<div class="field"><label for="aSummary">Kotak ringkasan di awal artikel</label><input id="aSummary" maxlength="220"></div>
+<div class="field"><label for="aBody">Isi artikel</label>
+<textarea id="aBody" required style="min-height:260px" placeholder="## Judul bagian&#10;Paragraf pertama.&#10;&#10;Paragraf kedua.&#10;&#10;- Butir daftar&#10;- Butir berikutnya"></textarea>
+<div class="hint">Baris diawali ## menjadi judul bagian. Baris diawali - menjadi daftar. Baris kosong memisah paragraf.</div></div>
+<button class="btn" type="submit">Terbitkan artikel</button>
+</form>
+
+<form id="jobForm" hidden>
+<div class="field"><label for="jTitle">Judul posisi</label><input id="jTitle" required maxlength="120" placeholder="Staf Administrasi Toko"></div>
+<div class="grid2">
+<div class="field"><label for="jCompany">Perusahaan</label><input id="jCompany" required maxlength="120"></div>
+<div class="field"><label for="jCategory">Wilayah</label>
+<select id="jCategory"><option>Garut</option><option>Bandung</option><option>WFH</option></select></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="jLocation">Lokasi</label><input id="jLocation" required maxlength="80" placeholder="Garut Kota"></div>
+<div class="field"><label for="jType">Tipe kerja</label>
+<select id="jType"><option>Full-time</option><option>Part-time</option><option>Shift</option><option>Kontrak</option><option>Magang</option></select></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="jEducation">Pendidikan</label><input id="jEducation" value="SMA/SMK" maxlength="40"></div>
+<div class="field"><label for="jExperience">Pengalaman</label><input id="jExperience" value="Tanpa pengalaman" maxlength="60"></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="jDeadline">Batas lamaran</label><input id="jDeadline" type="date" required></div>
+<div class="field"><label for="jSource">Nama sumber resmi</label><input id="jSource" required maxlength="80" placeholder="Karirhub Kemnaker"></div>
+</div>
+<div class="field"><label for="jSourceUrl">Tautan sumber resmi (https)</label><input id="jSourceUrl" type="url" required placeholder="https://kemnaker.go.id/"></div>
+<div class="field"><label for="jDescription">Deskripsi, tulis dengan kata sendiri</label><textarea id="jDescription" required maxlength="900" style="min-height:100px"></textarea></div>
+<div class="field"><label for="jRequirements">Kualifikasi, satu butir per baris</label><textarea id="jRequirements" required style="min-height:110px"></textarea></div>
+<div class="field"><label><input type="checkbox" id="jExample" style="width:auto"> Tandai sebagai contoh data (bukan lowongan aktif)</label></div>
+<button class="btn" type="submit">Terbitkan lowongan</button>
+</form>
+
+<div id="listBox" hidden>
+<h2 style="margin-top:6px">Artikel</h2><ul class="admin-list" id="articleList"></ul>
+<h2 style="margin-top:22px">Lowongan</h2><ul class="admin-list" id="jobList"></ul>
+</div>
+</div>
+<p style="text-align:center"><button type="button" class="del-btn" id="logoutBtn">Keluar admin</button></p>
+</div>
+</main>
+<script>
+(function(){
+  var PIN='731946';
+  function $(id){return document.getElementById(id)}
+  var EYE=document.querySelector('#eyeBtn').innerHTML;
+  $('eyeBtn').addEventListener('click',function(){
+    var pin=$('pin'),show=pin.type==='password';
+    pin.type=show?'text':'password';
+    this.setAttribute('aria-label',show?'Sembunyikan PIN':'Tampilkan PIN');
+    pin.focus();
+  });
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      $('articleForm').hidden=btn.dataset.tab!=='artikel';
+      $('jobForm').hidden=btn.dataset.tab!=='lowongan';
+      $('listBox').hidden=btn.dataset.tab!=='daftar';
+    });
+  });
+  function note(e){e.preventDefault();var m=$('panelMsg');m.textContent='Preview statis: tambah/hapus konten belum tersimpan di sini. Fitur penuh aktif di server/Vercel.';m.className='msg err';window.scrollTo(0,0)}
+  $('articleForm').addEventListener('submit',note);
+  $('jobForm').addEventListener('submit',note);
+  $('loginForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if($('pin').value!==PIN){var m=$('loginMsg');m.textContent='PIN salah.';m.className='msg err';return}
+    $('loginCard').hidden=true;$('panel').hidden=false;
+    fetch('data.json').then(function(r){return r.json()}).then(function(data){
+      $('articleList').innerHTML=data.articles.map(function(a){return '<li><div><a href="artikel/'+a.slug+'.html" target="_blank">'+a.title+'</a><small>'+a.category+' - '+a.date+'</small></div></li>'}).join('');
+      $('jobList').innerHTML=data.jobs.map(function(j){return '<li><div><a href="lowongan/'+j.slug+'.html" target="_blank">'+j.title+'</a><small>'+j.category+' - batas '+j.deadline+(j.example?' - contoh':'')+'</small></div></li>'}).join('');
+    });
+  });
+  $('logoutBtn').addEventListener('click',function(){location.reload()});
+})();
+</script>
+</body></html>
