@@ -30,6 +30,9 @@ let SITE_URL = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/$
 const ADMIN_PIN = process.env.ADMIN_PIN || '123456';
 // Preview di Vercel selalu noindex kecuali dimatikan eksplisit (PREVIEW_NOINDEX=0 saat domain asli aktif).
 const PREVIEW_NOINDEX = process.env.PREVIEW_NOINDEX === '1' || (Boolean(process.env.VERCEL) && process.env.PREVIEW_NOINDEX !== '0');
+// Naikkan versi ini tiap style.css berubah: HP pengunjung tidak boleh memakai CSS lama dari cache
+// (pernah kejadian: HTML baru + CSS lama = menu hamburger rusak tanpa styling).
+const ASSET_V = '20261230-3';
 const SESSION_SECRET = crypto.createHash('sha256').update('kerjapriangan:' + ADMIN_PIN).digest('hex');
 
 function readJson(name, fallback) {
@@ -113,7 +116,24 @@ ${PREVIEW_NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${ASSET_V}">
+<style>
+/* CSS kritis header/menu: menu tidak boleh rusak walau style.css gagal termuat / kena cache lama. */
+[hidden]{display:none!important}
+header.site{background:#fff;border-bottom:1px solid #dbe5ee;position:sticky;top:0;z-index:50}
+.header-in{display:flex;align-items:center;gap:32px;padding-top:14px;padding-bottom:14px;position:relative}
+.logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
+.logo-word{font-size:27px;font-weight:800;letter-spacing:-.7px;color:#0b2f4a;line-height:1;white-space:nowrap}
+.logo-priangan{color:#0b2f4a}
+.menu-btn{margin-left:auto;flex:none;width:48px;height:48px;border:1px solid #0b2f4a;border-radius:11px;background:#0b2f4a;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
+.menu-btn span{display:block;width:24px;height:3px;border-radius:2px;background:#fff}
+.menu-panel{position:absolute;top:calc(100% + 10px);right:24px;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:#fff;border:1px solid #dbe5ee;border-radius:16px;box-shadow:0 22px 50px rgba(11,47,74,.18);padding:10px;z-index:60}
+.menu-group{padding:8px 6px 10px}.menu-group+.menu-group{border-top:1px solid #e6edf3}
+.menu-group h2{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a8a94;margin:4px 10px 7px}
+.menu-group a{display:block;color:#1c2b36;font-weight:650;font-size:15.5px;padding:10px;border-radius:9px;text-decoration:none}
+@media(max-width:600px){.header-in{gap:14px;padding-top:11px;padding-bottom:11px}.logo-word{font-size:23px}.menu-btn{width:44px;height:44px}.menu-panel{right:16px}}
+</style>
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('js-reveal');</script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
@@ -152,6 +172,33 @@ ${body}
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape' && !panel.hidden){ setMenu(false); btn.focus(); }
   });
+})();
+/* Animasi scroll (Fade Up + Stagger): kartu/judul muncul halus dari bawah saat masuk layar,
+   kartu dalam satu grid bergiliran. Mati total bila pengguna memilih reduced motion. */
+(function(){
+  if(!document.documentElement.classList.contains('js-reveal')) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  function tag(root){
+    root.querySelectorAll('.jobs > .job, .articles > .card').forEach(function(el){
+      if(el.classList.contains('reveal')) return;
+      var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.setProperty('--reveal-delay', ((i % 3) * 90) + 'ms');
+      el.classList.add('reveal'); io.observe(el);
+    });
+    root.querySelectorAll('.hero-copy, .featured-card, .section-head, .chips, .box, aside .box').forEach(function(el){
+      if(el.classList.contains('reveal')) return;
+      el.classList.add('reveal'); io.observe(el);
+    });
+  }
+  tag(document);
+  /* Kartu hasil pencarian yang disisipkan belakangan ikut beranimasi. */
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType === 1) tag(n.parentElement || document); }); });
+  }).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body></html>`;
@@ -502,7 +549,7 @@ function adminPage() {
   return `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin KerjaPriangan</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css"></head>
+<link rel="stylesheet" href="/style.css?v=${ASSET_V}"></head>
 <body>
 <header class="site"><div class="wrap header-in">${logoLockup()}<div class="header-actions"><a class="btn outline" href="/">Lihat portal</a></div></div></header>
 <main class="admin-wrap">

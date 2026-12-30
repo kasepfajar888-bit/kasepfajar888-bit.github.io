@@ -15,7 +15,24 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261230-3">
+<style>
+/* CSS kritis header/menu: menu tidak boleh rusak walau style.css gagal termuat / kena cache lama. */
+[hidden]{display:none!important}
+header.site{background:#fff;border-bottom:1px solid #dbe5ee;position:sticky;top:0;z-index:50}
+.header-in{display:flex;align-items:center;gap:32px;padding-top:14px;padding-bottom:14px;position:relative}
+.logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
+.logo-word{font-size:27px;font-weight:800;letter-spacing:-.7px;color:#0b2f4a;line-height:1;white-space:nowrap}
+.logo-priangan{color:#0b2f4a}
+.menu-btn{margin-left:auto;flex:none;width:48px;height:48px;border:1px solid #0b2f4a;border-radius:11px;background:#0b2f4a;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
+.menu-btn span{display:block;width:24px;height:3px;border-radius:2px;background:#fff}
+.menu-panel{position:absolute;top:calc(100% + 10px);right:24px;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:#fff;border:1px solid #dbe5ee;border-radius:16px;box-shadow:0 22px 50px rgba(11,47,74,.18);padding:10px;z-index:60}
+.menu-group{padding:8px 6px 10px}.menu-group+.menu-group{border-top:1px solid #e6edf3}
+.menu-group h2{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a8a94;margin:4px 10px 7px}
+.menu-group a{display:block;color:#1c2b36;font-weight:650;font-size:15.5px;padding:10px;border-radius:9px;text-decoration:none}
+@media(max-width:600px){.header-in{gap:14px;padding-top:11px;padding-bottom:11px}.logo-word{font-size:23px}.menu-btn{width:44px;height:44px}.menu-panel{right:16px}}
+</style>
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('js-reveal');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pertanyaan wawancara kerja yang sering muncul dan cara menjawabnya","description":"Wawancara untuk posisi admin dan layanan pelanggan polanya mirip. Siapkan jawaban dengan contoh nyata dari pengalaman sendiri.","datePublished":"2026-12-26","author":{"@type":"Organization","name":"Redaksi KerjaPriangan"},"publisher":{"@type":"Organization","name":"KerjaPriangan"},"mainEntityOfPage":"https://kasepfajar888-bit.github.io/kerjapriangan/artikel/pertanyaan-wawancara-kerja-dan-cara-menjawabnya.html"}</script>
 </head>
 <body>
@@ -111,6 +128,33 @@
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape' && !panel.hidden){ setMenu(false); btn.focus(); }
   });
+})();
+/* Animasi scroll (Fade Up + Stagger): kartu/judul muncul halus dari bawah saat masuk layar,
+   kartu dalam satu grid bergiliran. Mati total bila pengguna memilih reduced motion. */
+(function(){
+  if(!document.documentElement.classList.contains('js-reveal')) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  function tag(root){
+    root.querySelectorAll('.jobs > .job, .articles > .card').forEach(function(el){
+      if(el.classList.contains('reveal')) return;
+      var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.setProperty('--reveal-delay', ((i % 3) * 90) + 'ms');
+      el.classList.add('reveal'); io.observe(el);
+    });
+    root.querySelectorAll('.hero-copy, .featured-card, .section-head, .chips, .box, aside .box').forEach(function(el){
+      if(el.classList.contains('reveal')) return;
+      el.classList.add('reveal'); io.observe(el);
+    });
+  }
+  tag(document);
+  /* Kartu hasil pencarian yang disisipkan belakangan ikut beranimasi. */
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType === 1) tag(n.parentElement || document); }); });
+  }).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body></html>

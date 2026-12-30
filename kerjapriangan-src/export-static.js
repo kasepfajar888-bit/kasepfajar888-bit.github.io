@@ -32,7 +32,7 @@ function rewrite(html, file) {
   const prefix = depth ? '../'.repeat(depth) : '';
   // href/action absolut internal -> relatif .html
   html = html.replace(/(href|action)="\/([^"]*)"/g, (m, attr, rest) => {
-    if (['style.css','logo.svg','logo-putih.svg','favicon.svg'].includes(rest)) return `${attr}="${prefix}${rest}"`;
+    if (['style.css','logo.svg','logo-putih.svg','favicon.svg'].includes(rest.split('?')[0])) return `${attr}="${prefix}${rest}"`;
     const [p, q] = rest.split('?');
     const target = p === '' ? 'index.html' : `${p}.html`;
     return `${attr}="${prefix}${target}${q ? '?' + q : ''}"`;

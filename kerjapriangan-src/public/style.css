@@ -217,3 +217,15 @@ footer p{font-size:14.5px;line-height:1.7;max-width:420px}
   .grid2{grid-template-columns:1fr}.admin-card{padding:22px 18px}
   table{font-size:13px}th,td{padding:9px 8px}
 }
+
+/* Animasi scroll: Fade Up (judul section, kartu unggulan, panel) + Stagger
+   (kartu lowongan/artikel dalam grid muncul bergiliran). Hanya aktif bila JS
+   menambahkan .js-reveal (bukan reduced motion); tanpa JS konten tetap tampil. */
+.js-reveal .reveal{opacity:0;transform:translateY(18px)}
+.js-reveal .reveal.in-view{opacity:1;transform:none;animation:kp-fade-up .55s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--reveal-delay,0ms)}
+@keyframes kp-fade-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js-reveal .reveal{opacity:1;transform:none;animation:none}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
